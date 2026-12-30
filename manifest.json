@@ -1,0 +1,17 @@
+{
+  "name": "হাদিসের আলোকে মানব জীবন",
+  "short_name": "হাদিসের আলোকে",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#0f5c4c",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230f5c4c'/%3E%3Ctext x='96' y='118' font-size='76' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E0%A6%B9%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
