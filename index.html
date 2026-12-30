@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>হাদিসের আলোকে মানব জীবন</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f3ed;
+      --surface: #ffffff;
+      --surface-alt: #faf8f3;
+      --surface-accent: #e6f2ef;
+      --ink: #19222d;
+      --muted: #5a6675;
+      --accent: #0f5c4c;
+      --accent-hover: #0a463a;
+      --border: #dcd7cb;
+      --font-scale: 1;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    html[data-theme="sepia"] {
+      --bg: #f3ead7;
+      --surface: #fbf6eb;
+      --surface-alt: #f2e7d0;
+      --surface-accent: #eadbc0;
+      --ink: #382c26;
+      --muted: #6c5b52;
+      --accent: #6b4c35;
+      --accent-hover: #533926;
+      --border: #d8c8ad;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #11161d;
+      --surface: #19202a;
+      --surface-alt: #141a22;
+      --surface-accent: #18342e;
+      --ink: #e8eef5;
+      --muted: #9aa7b8;
+      --accent: #2c927d;
+      --accent-hover: #227765;
+      --border: #2b3544;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Clean compact 2-row sticky topbar (no overlap) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn.active-ctrl {
+      background: #ffffff;
+      color: var(--accent);
+      border-color: #ffffff;
+    }
+
+    /* Full-width flat stage with generous bottom padding for overlays */
+    .stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 14px 104px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .page-subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .volumes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .card-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-accent);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-accent);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      white-space: nowrap;
+    }
+
+    .badge.upcoming {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .card-meta {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .card-action {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .reader-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      font-size: calc(17px * var(--font-scale));
+      line-height: 1.85;
+    }
+
+    .reader-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .crumb {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--accent);
+      background: var(--surface-accent);
+      color: var(--accent);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .action-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .action-btn:hover {
+      opacity: 0.92;
+    }
+
+    .topic-heading {
+      margin: 0 0 14px;
+      font-size: calc(22px * var(--font-scale));
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .arabic-box {
+      direction: rtl;
+      text-align: right;
+      font-family: "Amiri", "Noto Naskh Arabic", serif;
+      font-size: calc(25px * var(--font-scale));
+      line-height: 2.15;
+      background: var(--surface-alt);
+      border-right: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      color: var(--ink);
+    }
+
+    .source-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    .lesson-box {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .hadith-item {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .reader-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .bookmark-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .bookmark-open {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .delete-btn {
+      appearance: none;
+      border: 1px solid #d97777;
+      background: transparent;
+      color: #b91c1c;
+      border-radius: 12px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    html[data-theme="dark"] .delete-btn {
+      color: #fca5a5;
+      border-color: #7f1d1d;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--accent-hover);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        padding: 9px 10px;
+      }
+      .stage {
+        padding: 14px 10px 112px;
+      }
+      .reader-card {
+        padding: 16px 14px;
+      }
+      .btn {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <!-- Row 1: Back, Current Title, Bookmarks -->
+        <div class="topbar-row">
+          <div class="nav-left">
+            <button id="backBtn" class="btn" type="button" aria-label="পেছনে">← ব্যাক</button>
+            <h1 id="headerTitle" class="header-title">হাদিসের আলোকে মানব জীবন</h1>
+          </div>
+          <button id="bookmarksBtn" class="btn" type="button">🔖 বুকমার্ক <span id="bmCount">0</span></button>
+        </div>
+
+        <!-- Row 2: Font Scale (A-/A+) & Theme (Light/Sepia/Dark) -->
+        <div class="topbar-row">
+          <div class="controls-group">
+            <button id="fontDownBtn" class="btn" type="button" aria-label="ফন্ট ছোট করুন">A-</button>
+            <button id="fontUpBtn" class="btn" type="button" aria-label="ফন্ট বড় করুন">A+</button>
+          </div>
+          <div class="controls-group">
+            <button class="btn" type="button" data-theme="light">☀️ Light</button>
+            <button class="btn" type="button" data-theme="sepia">📜 Sepia</button>
+            <button class="btn" type="button" data-theme="dark">🌙 Dark</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="stage" class="stage"></main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * Volume 1: All 9 chapters with verbatim Arabic quotes and Bangla teachings
+     */
+    const VOLUME_1_CHAPTERS = [
+      {
+        id: "v1-ch1",
+        title: "অধ্যায় ১ : হাদীস",
+        topics: [
+          {
+            id: "v1-t1-1",
+            title: "হাদীসের সংজ্ঞা ও পরিচয় (পৃ. ৯)",
+            lesson: "রসূলের (স:)-কথা, কাজ ও সমর্থনকে হাদীস বলা হয়। বুখারী ও মেশকাত শরীফের ভূমিকায় ইলমে হাদীসের পরিচয় স্পষ্ট করা হয়েছে।",
+            arabicQuotes: [
+              {
+                label: "বুখারী শরীফের ভূমিকা",
+                arabic: "وَهُوَ عِلْمٌ يُعْرَفُ بِهِ أَقْوَالُ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَأَفْعَالُهُ وَأَحْوَالُهُ",
+                translation: "হাদীস এমন এলমকে বলা হয় যার মাধ্যমে নবী করীমের (স:) কথা, কাজ এবং তাঁর অবস্থা সম্পর্কে জানা যায়।"
+              },
+              {
+                label: "মেশকাত শরীফের ভূমিকা",
+                arabic: "عِلْمُ الْحَدِيْثِ فِي اصْطِلاحِ جَمْهُورِ الْمُحَدِّثِيْنَ يُطْلَقُ عَلَى قَوْلِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَفِعْلِهِ وَتَقْرِيْرِهِ",
+                translation: "মুহাদ্দিসীনের পরিভাষায় ইলমে হাদীস এমন এক ইলমকে বলা হয়, যা দ্বারা নবী করিমের (স:)-কথা ও অনুমোদনকে জানা যায়।"
+              }
+            ],
+            hadiths: []
+          },
+          {
+            id: "v1-t1-2",
+            title: "বিষয়বস্তুর দৃষ্টিতে হাদীসের প্রকারভেদ (পৃ. ১০)",
+            lesson: "শাহ অলীউল্লাহ দেহলভী (রহ:)-এর মতে হাদীস সাধারণত দু' প্রকার: নবুয়ত ও রেসালাতের দায়িত্ব সম্পর্কীয় এবং বৈষয়িক/অভ্যাসগত বিষয় সম্পর্কীয়।",
+            arabicQuotes: [],
+            hadiths: []
+          },
+          {
+            id: "v1-t1-3",
+            title: "সুন্নত ও হাদীসের উৎস (পৃ. ১৩–১৪)",
+            lesson: "সুন্নত হলো চলার পথ ও কর্মের নীতি। হাদীসের উৎস হলো অহী (কুরআন ও হাদীস) অথবা রসূলের (স:) ইজতেহাদ।",
+            arabicQuotes: [],
+            hadiths: []
+          }
+        ]
+      },
+      {
+        id: "v1-ch2",
+        title: "অধ্যায় : ২ — ঈমান",
+        topics: [
+          {
+            id: "v1-t2-1",
+            title: "নিয়তের বিশুদ্ধতা (পৃ. ১৬)",
+            lesson: "সকল কাজের ফলাফল নিয়তের ওপর নির্ভর করে। আল্লাহ মানুষের বাহ্যিক রূপ নয়, অন্তর ও আমল দেখেন।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "যাবতীয় কাজের ফলাফল নিয়তের উপরেই নির্ভর করে। প্রতিটি লোক পরকালে তাই পাবে যা সে নিয়ত করেছে।", source: "বুখারী, মুসলিম" },
+              { text: "আল্লাহ তোমাদের চেহারা-সুরত ও সম্পদের দিকে তাকান না, বরং তোমাদের অন্তকরণ ও আমলের দিকে তাকান।", source: "মুসলিম" }
+            ]
+          },
+          {
+            id: "v1-t2-2",
+            title: "ইসলাম ও ঈমান (পৃ. ১৮)",
+            lesson: "হাদীসে জিবরিলে ইসলামের পাঁচটি রুকন, ঈমানের ছয়টি বিষয় এবং ইহসানের স্তর বর্ণিত হয়েছে।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "ইসলাম হলো সাক্ষ্য দেওয়া, নামায, যাকাত, রোযা ও হজ্জ; ঈমান হলো আল্লাহ, ফিরিশতা, কিতাব, রসূল, পরকাল ও তাকদীরের ওপর বিশ্বাস; আর ইহসান হলো এমনভাবে ইবাদত করা যেন তুমি আল্লাহকে দেখছো।", source: "মুসলিম" }
+            ]
+          },
+          {
+            id: "v1-t2-3",
+            title: "রসূলের প্রতি ঈমান ও কবীরা গুনাহ (পৃ. ২৮–৩৯)",
+            lesson: "রসূলের (স:) ভালোবাসা পূর্ণ ঈমানের শর্ত। শিরক, পিতা-মাতার অবাধ্যতা, হত্যা ও মিথ্যা শপথ কবীরা গুনাহ।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "তোমাদের মধ্যে কেউ পূর্ণ ঈমানদার হতে পারবে না, যতক্ষণ না আমি তার কাছে তার পিতা, সন্তান ও সকল মানুষের চেয়ে অধিক প্রিয় হই।", source: "বুখারী, মুসলিম" },
+              { text: "যে ব্যক্তি আমাদের এ দ্বীনের ভেতর এমন কিছু সংযোজন করবে যার কোন ভিত্তিই দ্বীনে নেই তা প্রত্যাখ্যাত হবে।", source: "বুখারী, মুসলিম" }
+            ]
+          },
+          {
+            id: "v1-t2-4",
+            title: "রসূলকে অনুসরণ করার সঠিক তরীকা (পৃ. ৪১)",
+            lesson: "প্রান্তিকতা পরিহার করে সুন্নতের মধ্যপন্থা অবলম্বন করাই রসূলের (স:) সঠিক অনুসরণ।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "আমি রোযা রাখি, আবার ছেড়েও দেই; নামায পড়ি, আবার ঘুমাই; আর বিয়ে-শাদিও করেছি। যে ব্যক্তি আমার এ সুন্নত অনুসরণ করবে না সে আমার উম্মত নয়।", source: "বুখারী, মুসলিম" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "v1-ch3",
+        title: "অধ্যায় : ৩ — ইবাদত",
+        topics: [
+          {
+            id: "v1-t3-1",
+            title: "নামাযের গুরুত্ব ও জামায়াত (পৃ. ৪৯–৬১)",
+            lesson: "নামায ঈমান ও কুফরের পার্থক্যকারী এবং কিয়ামতের দিন প্রথম হিসাব নেওয়া হবে নামাযের।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "বান্দা ও কুফরীর মধ্যে পার্থক্যকারী হচ্ছে নামায ত্যাগ করা।", source: "মুসলিম" },
+              { text: "জামায়াতের সাথে নামায আদায় করা একাকী নামায আদায়ের চেয়ে সাতাশ গুণ বেশি ফযীলতপূর্ণ।", source: "বুখারী, মুসলিম" }
+            ]
+          },
+          {
+            id: "v1-t3-2",
+            title: "যাকাত, ফিতরা, রমযান, হজ্জ ও কোরবানী (পৃ. ৮০–১০৩)",
+            lesson: "যাকাত ও ফিতরা সম্পদ পবিত্র করে। রমযান ও কদর বরকতময়, আর সামর্থ্যবানদের ওপর হজ্জ ও কোরবানী অপরিহার্য।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "মহিলাদের জন্য উত্তম জিহাদ হলো কবুল হজ্জ।", source: "বুখারী" }
+            ]
+          },
+          {
+            id: "v1-t3-3",
+            title: "দান, হালাল রোযগার ও হারামের পরিণাম (পৃ. ১০৪–১২০)",
+            lesson: "হালাল উপার্জন ইবাদত কবুলের পূর্বশর্ত। হারাম খাদ্যে প্রতিপালিত শরীর জাহান্নামী হবে।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "যে শরীর হারাম খাদ্যে প্রতিপালিত হয়েছে, তা জান্নাতে প্রবেশ করবে না।", source: "বায়হাকী" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "v1-ch4",
+        title: "অধ্যায় : ৪ — মোয়ামালাত",
+        topics: [
+          {
+            id: "v1-t4-1",
+            title: "ব্যবসা-বাণিজ্য, ওজন ও মজুদদারী (পৃ. ১২১–১২৮)",
+            lesson: "সত্যবাদী ব্যবসায়ী পরকালে নবী, সিদ্দীক ও শহীদদের সাথে থাকবেন। ধোঁকা, মিথ্যা শপথ ও গুদামজাতকরণ নিষিদ্ধ।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "যে ব্যক্তি ধোঁকা দেয়, সে আমার উম্মতের অন্তর্ভুক্ত নয়।", source: "মুসলিম" }
+            ]
+          },
+          {
+            id: "v1-t4-2",
+            title: "ঋণ, মীরাছ, যুলুম, ঘুষ ও মজুরি (পৃ. ১২৯–১৪০)",
+            lesson: "ঋণ পরিশোধ ও ওয়ারিশের হক আদায় ফরয। যুলুম, ঘুষ ও শ্রমিকের মজুরিতে বিলম্ব কঠোর অপরাধ।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "শ্রমিকের গায়ের ঘাম শুকানোর আগেই তার মজুরি দিয়ে দাও।", source: "ইবনে মাজাহ" },
+              { text: "রসূলুল্লাহ (স:) ঘুষদাতা এবং ঘুষগ্রহীতা উভয়ের ওপর লানত করেছেন।", source: "আবু দাউদ, তিরমিযী" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "v1-ch5",
+        title: "অধ্যায় : ৫ — সামাজিক সম্পর্ক",
+        topics: [
+          {
+            id: "v1-t5-1",
+            title: "বিবাহ, মহর, অলীমা ও পর্দা (পৃ. ১৪১–১৪৮)",
+            lesson: "দ্বীনদারীকে প্রাধান্য দিয়ে বিবাহ করা সুন্নত। মহর আদায় ও অলীমায় দরিদ্রদের শরীক করা জরুরি।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "সবচেয়ে নিকৃষ্ট খাবার হলো সেই অলীমার খাবার, যাতে ধনীদেরকে দাওয়াত দেওয়া হয় কিন্তু দরিদ্রদেরকে বাদ দেওয়া হয়।", source: "বুখারী, মুসলিম" }
+            ]
+          },
+          {
+            id: "v1-t5-2",
+            title: "পারস্পরিক হক: পিতা-মাতা, স্বামী-স্ত্রী, প্রতিবেশী ও পশু-পাখি (পৃ. ১৪৯–১৮১)",
+            lesson: "পিতা-মাতা, সন্তান, ইয়াতিম, প্রতিবেশী, রোগী ও পশু-পাখির অধিকার রক্ষা করা ঈমানের দাবি।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "তোমাদের মধ্যে সেই ব্যক্তিই সর্বোত্তম, যে তার পরিবারের নিকট উত্তম।", source: "তিরমিযী" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "v1-ch6",
+        title: "অধ্যায় : ৬ — চারিত্রিক ত্রুটিসমূহ",
+        topics: [
+          {
+            id: "v1-t6-1",
+            title: "মিথ্যা, গীবত ও চোগলখোরী (পৃ. ১৮২–১৮৮)",
+            lesson: "মিথ্যা পাপাচারের পথ দেখায়; গীবত ও চোগলখোরী সামাজিক সম্প্রীতি ধ্বংস করে।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "চোগলখোর ব্যক্তি কখনোই জান্নাতে প্রবেশ করবে না।", source: "বুখারী, মুসলিম" }
+            ]
+          },
+          {
+            id: "v1-t6-2",
+            title: "অহংকার, ঈর্ষা ও দ্বিমুখীপনা (পৃ. ১৮৯–১৯৩)",
+            lesson: "অহংকার ও হিংসা নেক আমল নষ্ট করে; দুমুখো আচরণ আল্লাহর কাছে নিকৃষ্ট।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "যার অন্তরে সরিষার দানা পরিমাণও অহংকার থাকবে, সে জান্নাতে প্রবেশ করবে না।", source: "মুসলিম" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "v1-ch7",
+        title: "অধ্যায় : ৭ — নৈতিক গুণাগুণ",
+        topics: [
+          {
+            id: "v1-t7-1",
+            title: "উত্তম চরিত্র, হায়া, ক্রোধ সংযম ও ইলম (পৃ. ১৯৪–২০৪)",
+            lesson: "উত্তম চরিত্র, লজ্জাশীলতা, রাগ নিয়ন্ত্রণ ও জ্ঞানার্জন মুমিনের ভূষণ।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "প্রকৃত শক্তিশালী সেই ব্যক্তি, যে ক্রোধের সময় নিজেকে সংযত রাখতে পারে।", source: "বুখারী, মুসলিম" }
+            ]
+          },
+          {
+            id: "v1-t7-2",
+            title: "আমরু বিল মারুফ, জামায়াত ও জিহাদ (পৃ. ২০৫–২২৫)",
+            lesson: "সৎকাজের আদেশ, জামায়াতবদ্ধ জীবন ও আল্লাহর পথে জিহাদ উম্মাহর দায়িত্ব।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "ঋণ ব্যতীত শহীদের সকল গুনাহ ক্ষমা করে দেওয়া হয়।", source: "মুসলিম" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "v1-ch8",
+        title: "অধ্যায় : ৮ — রাষ্ট্র ব্যবস্থা",
+        topics: [
+          {
+            id: "v1-t8-1",
+            title: "শাসক ও প্রজার দায়িত্ব, আনুগত্যের সীমা ও পদলোভ (পৃ. ২২৬–২৩৪)",
+            lesson: "নেতৃত্ব আমানত। আল্লাহর অবাধ্যতায় কারো আনুগত্য নেই এবং পদের লোভ অন্যায়।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "আল্লাহর অবাধ্যতার কাজে কোনো সৃষ্টির আনুগত্য নেই।", source: "বুখারী, মুসলিম" }
+            ]
+          },
+          {
+            id: "v1-t8-2",
+            title: "বিচারকের দায়িত্ব, বিচারের পন্থা ও সুপারিশ (পৃ. ২৩৫–২৪০)",
+            lesson: "ক্রোধমুক্ত হয়ে ন্যায়বিচার করতে হবে; দণ্ডবিধিতে সুপারিশ নিষিদ্ধ।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "কোনো বিচারক যেন ক্রোধান্বিত অবস্থায় দুই ব্যক্তির মধ্যে বিচার না করে।", source: "বুখারী, মুসলিম" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "v1-ch9",
+        title: "অধ্যায় : ৯ — পরকাল",
+        topics: [
+          {
+            id: "v1-t9-1",
+            title: "মৃত্যু, কবর ও কিয়ামতের বর্ণনা (পৃ. ২৪১–২৫১)",
+            lesson: "কবর আখিরাতের প্রথম মনজিল; কিয়ামতের দিন আমল ও সময়ের হিসাব নেওয়া হবে।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "নিশ্চয়ই কবর আখিরাতের মনজিলসমূহের মধ্যে প্রথম মনজিল।", source: "তিরমিযী, ইবনে মাজাহ" }
+            ]
+          },
+          {
+            id: "v1-t9-2",
+            title: "জান্নাত ও জাহান্নামের বর্ণনা (পৃ. ২৫২–২৫৭)",
+            lesson: "নেককারদের জন্য চিরস্থায়ী জান্নাত এবং অবাধ্যদের জন্য ভয়াবহ জাহান্নাম নির্ধারিত।",
+            arabicQuotes: [],
+            hadiths: [
+              { text: "তোমাদের এই দুনিয়ার আগুন জাহান্নামের আগুনের সত্তর ভাগের এক ভাগ মাত্র।", source: "বুখারী, মুসলিম" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /**
+     * Volume 2: Masa'il part (5 chapters)
+     */
+    const VOLUME_2_CHAPTERS = [
+      {
+        id: "v2-ch1",
+        title: "অধ্যায় ১: পবিত্রতা",
+        topics: [
+          {
+            id: "v2-t1-1",
+            title: "পানি সম্পর্কীয় বিধি-নিষেধ (পৃ. ৭)",
+            lesson: "পবিত্র কুরআনে পানির পবিত্রকারী বৈশিষ্ট্যের বর্ণনা রয়েছে। পানির রং, স্বাদ ও গন্ধ বহাল থাকলে তা পাক বলে বিবেচিত হয়।",
+            arabicQuotes: [
+              {
+                label: "সূরা ফুরকান : ৪৮",
+                arabic: "وَأَنْزَلْنَا مِنَ السَّمَاءِ مَاءً طَهُورًا (الفرقان: ٤٨)",
+                translation: "পবিত্র কুরআনে পানির পবিত্রকারী বৈশিষ্ট্যের বর্ণনা রয়েছে। পানির রং, স্বাদ ও গন্ধ বহাল থাকলে তা পাক বলে বিবেচিত হয়।"
+              }
+            ],
+            hadiths: []
+          },
+          { id: "v2-t1-2", title: "পায়খানা প্রস্রাবের বিধি-নিষেধ (পৃ. ১২)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ১-এর বিষয়।", arabicQuotes: [], hadiths: [] },
+          { id: "v2-t1-3", title: "ফরজ গোসল ও গোসল কখন ফরয হয় (পৃ. ১৬)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ১-এর বিষয়।", arabicQuotes: [], hadiths: [] },
+          { id: "v2-t1-4", title: "ফরজ গোসলের নিয়ম ও সুন্নত গোসল সমূহ (পৃ. ২০–২৩)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ১-এর বিষয়।", arabicQuotes: [], hadiths: [] },
+          { id: "v2-t1-5", title: "অযুর বর্ণনা, ফজিলত ও নিয়ম (পৃ. ২৫–২৭)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ১-এর বিষয়।", arabicQuotes: [], hadiths: [] },
+          { id: "v2-t1-6", title: "হায়েজ-নিফাস, মোজার উপরে মোছেহ ও তায়াম্মুম (পৃ. ৩৯–৪৫)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ১-এর বিষয়।", arabicQuotes: [], hadiths: [] },
+          { id: "v2-t1-7", title: "ইস্তেহায়া রোগীনীর বিবরণ (পৃ. ৪৬)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ১-এর বিষয়।", arabicQuotes: [], hadiths: [] }
+        ]
+      },
+      {
+        id: "v2-ch2",
+        title: "অধ্যায় ২: নামাজ",
+        topics: [
+          { id: "v2-t2-1", title: "আযান পর্ব ও বিবরণ (পৃ. ৪৮)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ২-এর বিষয়।", arabicQuotes: [], hadiths: [] },
+          { id: "v2-t2-2", title: "নামাজের লেবাস ও ওয়াক্তসমূহ (পৃ. ৫৫–৫৭)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ২-এর বিষয়।", arabicQuotes: [], hadiths: [] },
+          { id: "v2-t2-3", title: "মসজিদ, রুকু, সিজদা, তাশাহুদ, দরুদ ও সালাম (পৃ. ৬৩–৯৮)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ২-এর বিষয়।", arabicQuotes: [], hadiths: [] },
+          { id: "v2-t2-4", title: "জামায়াত, ইমামতি, সুন্নত, বিতর, তাহাজ্জুদ ও তারাবী (পৃ. ১১১–১৩৯)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ২-এর বিষয়।", arabicQuotes: [], hadiths: [] },
+          { id: "v2-t2-5", title: "সফরের নামাজ, জুময়া ও ঈদের নামাজ (পৃ. ১৪৪–১৬৪)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ২-এর বিষয়।", arabicQuotes: [], hadiths: [] }
+        ]
+      },
+      {
+        id: "v2-ch3",
+        title: "অধ্যায় ৩: জাকাত",
+        topics: [
+          { id: "v2-t3-1", title: "জাকাতের বিবরণ ও গুরুত্ব (পৃ. ১৬৫–১৬৭)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ৩-এর বিষয়।", arabicQuotes: [], hadiths: [] },
+          { id: "v2-t3-2", title: "জাকাতের অতিরিক্ত বিবরণ ও ছাদকাতুল ফিতর (পৃ. ১৭৪)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ৩-এর বিষয়।", arabicQuotes: [], hadiths: [] }
+        ]
+      },
+      {
+        id: "v2-ch4",
+        title: "অধ্যায় ৪: রোযা",
+        topics: [
+          { id: "v2-t4-1", title: "শরীয়তে রোযার গুরুত্ব ও চাঁদ দেখা (পৃ. ১৭৭–১৭৯)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ৪-এর বিষয়।", arabicQuotes: [], hadiths: [] },
+          { id: "v2-t4-2", title: "সাহরী, ইফতার, রোযা ভঙ্গ না হওয়ার কারণ ও সফর (পৃ. ১৮৩–১৯১)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ৪-এর বিষয়।", arabicQuotes: [], hadiths: [] }
+        ]
+      },
+      {
+        id: "v2-ch5",
+        title: "অধ্যায় ৫: হজ",
+        topics: [
+          { id: "v2-t5-1", title: "হজের বিবরণ, তাওয়াফ ও সাফা-মারওয়ার সায়ী (পৃ. ১৯৩–১৯৯)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ৫-এর বিষয়।", arabicQuotes: [], hadiths: [] },
+          { id: "v2-t5-2", title: "আরাফাত, মুজদালেফা, জামরা, কুরবানী ও মাথা মুন্ডান (পৃ. ২০১–২০৫)", lesson: "সূচীপত্র অনুযায়ী অধ্যায় ৫-এর বিষয়।", arabicQuotes: [], hadiths: [] }
+        ]
+      }
+    ];
+
+    const VOLUMES = [
+      { id: 1, title: "১ম খণ্ড", subtitle: "ইবাদত, মোয়ামালাত, সমাজ, নৈতিকতা, রাষ্ট্র ও পরকাল", status: "active", chapters: VOLUME_1_CHAPTERS },
+      { id: 2, title: "২য় খণ্ড", subtitle: "মাছায়েল অংশ — আবুল কালাম মুহাম্মাদ ইউসূফ", status: "active", chapters: VOLUME_2_CHAPTERS },
+      { id: 3, title: "৩য় খণ্ড", subtitle: "নৈতিকতা সম্পর্কীয় হাদিস", status: "upcoming", chapters: [] },
+      { id: 4, title: "৪র্থ খণ্ড", subtitle: "রসূলের অছিয়ত সম্পর্কীয় হাদিস", status: "upcoming", chapters: [] }
+    ];
+
+    const STORAGE_KEYS = {
+      bookmarks: "hadis_manob_jibon_bookmarks_v3",
+      theme: "hadis_manob_jibon_theme_v3",
+      fontScale: "hadis_manob_jibon_font_v3"
+    };
+
+    const appState = {
+      stack: [{ mode: "volumes" }],
+      bookmarks: loadBookmarks(),
+      fontScale: loadFontScale(),
+      theme: loadTheme()
+    };
+
+    function loadBookmarks() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.bookmarks) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveBookmarks() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(appState.bookmarks));
+      } catch (_) {}
+      updateBookmarkCount();
+    }
+
+    function loadFontScale() {
+      const val = parseFloat(localStorage.getItem(STORAGE_KEYS.fontScale) || "1");
+      return Number.isFinite(val) ? Math.min(1.5, Math.max(0.85, val)) : 1;
+    }
+
+    function loadTheme() {
+      const t = localStorage.getItem(STORAGE_KEYS.theme) || "light";
+      return ["light", "sepia", "dark"].includes(t) ? t : "light";
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      try { localStorage.setItem(STORAGE_KEYS.theme, theme); } catch (_) {}
+      document.querySelectorAll("[data-theme]").forEach((btn) => {
+        btn.classList.toggle("active-ctrl", btn.dataset.theme === theme);
+      });
+    }
+
+    function applyFontScale(scale) {
+      appState.fontScale = Math.min(1.5, Math.max(0.85, +scale.toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", String(appState.fontScale));
+      try { localStorage.setItem(STORAGE_KEYS.fontScale, String(appState.fontScale)); } catch (_) {}
+    }
+
+    function updateBookmarkCount() {
+      const el = document.getElementById("bmCount");
+      if (el) el.textContent = String(appState.bookmarks.length);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      showToast(label);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function findLocation(volId, chId, topicId) {
+      const vol = VOLUMES.find((v) => v.id === Number(volId));
+      if (!vol) return null;
+      const ch = vol.chapters.find((c) => c.id === chId);
+      if (!ch) return { vol, ch: null, topic: null };
+      const topic = ch.topics.find((t) => t.id === topicId);
+      return { vol, ch, topic: topic || null };
+    }
+
+    function getFlatTopics(vol) {
+      const list = [];
+      vol.chapters.forEach((ch) => {
+        ch.topics.forEach((t) => list.push({ ch, topic: t }));
+      });
+      return list;
+    }
+
+    function navigate(route, replace = false) {
+      if (replace) {
+        appState.stack[appState.stack.length - 1] = route;
+        history.replaceState({ stack: appState.stack }, "", "");
+      } else {
+        appState.stack.push(route);
+        history.pushState({ stack: appState.stack }, "", "");
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function goBack() {
+      if (appState.stack.length > 1) {
+        history.back();
+      }
+    }
+
+    window.addEventListener("popstate", (event) => {
+      if (event.state && Array.isArray(event.state.stack) && event.state.stack.length > 0) {
+        appState.stack = event.state.stack;
+      } else if (appState.stack.length > 1) {
+        appState.stack.pop();
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+
+    function toggleBookmark(item) {
+      const idx = appState.bookmarks.findIndex((b) => b.key === item.key);
+      if (idx >= 0) {
+        appState.bookmarks.splice(idx, 1);
+        showToast("বুকমার্ক সরানো হয়েছে");
+      } else {
+        appState.bookmarks.unshift(item);
+        showToast("বুকমার্ক সংরক্ষিত হয়েছে");
+      }
+      saveBookmarks();
+      render();
+    }
+
+    function deleteBookmark(key) {
+      appState.bookmarks = appState.bookmarks.filter((b) => b.key !== key);
+      saveBookmarks();
+      showToast("বুকমার্ক মুছে ফেলা হয়েছে");
+      render();
+    }
+
+    function render() {
+      const current = appState.stack[appState.stack.length - 1] || { mode: "volumes" };
+      const stage = document.getElementById("stage");
+      const titleEl = document.getElementById("headerTitle");
+      const backBtn = document.getElementById("backBtn");
+      backBtn.disabled = appState.stack.length <= 1;
+
+      // Step 1: Volumes grid
+      if (current.mode === "volumes") {
+        titleEl.textContent = "হাদিসের আলোকে মানব জীবন";
+        stage.innerHTML = `
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">খণ্ড নির্বাচন করুন</h2>
+              <p class="page-subtitle">মোট ৪টি খণ্ড: ১ম ও ২য় খণ্ড সক্রিয়; ৩য় ও ৪র্থ খণ্ড শীঘ্রই যুক্ত হবে।</p>
+            </div>
+          </div>
+          <div class="volumes-grid">
+            ${VOLUMES.map((v) => {
+              const isActive = v.status === "active";
+              return `
+                <button class="card-btn" type="button" data-open-vol="${v.id}">
+                  <div class="card-top">
+                    <h3 class="card-title">${escapeHtml(v.title)}</h3>
+                    <span class="badge ${isActive ? "" : "upcoming"}">${isActive ? "সক্রিয়" : "শীঘ্রই আসছে"}</span>
+                  </div>
+                  <div class="card-meta">${escapeHtml(v.subtitle)}</div>
+                  <div class="card-action">${isActive ? "অধ্যায় তালিকা খুলুন →" : "বিস্তারিত দেখুন →"}</div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+        stage.querySelectorAll("[data-open-vol]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            navigate({ mode: "chapters", volId: Number(btn.dataset.openVol) });
+          });
+        });
+        return;
+      }
+
+      // Step 2: Chapters list
+      if (current.mode === "chapters") {
+        const vol = VOLUMES.find((v) => v.id === current.volId);
+        if (!vol) return navigate({ mode: "volumes" }, true);
+        titleEl.textContent = `${vol.title} — অধ্যায়সমূহ`;
+
+        if (vol.status !== "active" || !vol.chapters.length) {
+          stage.innerHTML = `
+            <div class="page-header">
+              <div>
+                <h2 class="page-title">${escapeHtml(vol.title)}</h2>
+                <p class="page-subtitle">${escapeHtml(vol.subtitle)}</p>
+              </div>
+            </div>
+            <div class="reader-card">
+              <span class="badge upcoming">শীঘ্রই আসছে</span>
+              <p style="margin-top:12px;">এই খণ্ডের কনটেন্ট এখনো যুক্ত করা হয়নি। অনুগ্রহ করে ১ম খণ্ড অথবা ২য় খণ্ড খুলে পড়ুন।</p>
+            </div>
+          `;
+          return;
+        }
+
+        stage.innerHTML = `
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">${escapeHtml(vol.title)} — অধ্যায় তালিকা</h2>
+              <p class="page-subtitle">${escapeHtml(vol.subtitle)}</p>
+            </div>
+          </div>
+          <div class="cards-list">
+            ${vol.chapters.map((ch) => `
+              <button class="card-btn" type="button" data-open-ch="${escapeHtml(ch.id)}">
+                <div class="card-top">
+                  <h3 class="card-title">${escapeHtml(ch.title)}</h3>
+                  <span class="badge">${ch.topics.length}টি বিষয়</span>
+                </div>
+                <div class="card-action">সূচীপত্র খুলুন →</div>
+              </button>
+            `).join("")}
+          </div>
+        `;
+        stage.querySelectorAll("[data-open-ch]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            navigate({ mode: "topics", volId: vol.id, chId: btn.dataset.openCh });
+          });
+        });
+        return;
+      }
+
+      // Step 3: Topics TOC
+      if (current.mode === "topics") {
+        const loc = findLocation(current.volId, current.chId, null);
+        if (!loc || !loc.ch) return navigate({ mode: "volumes" }, true);
+        const { vol, ch } = loc;
+        titleEl.textContent = `${vol.title} · ${ch.title}`;
+
+        stage.innerHTML = `
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">${escapeHtml(ch.title)}</h2>
+              <p class="page-subtitle">${escapeHtml(vol.title)} — সূচীপত্র (${ch.topics.length}টি বিষয়)</p>
+            </div>
+          </div>
+          <div class="cards-list">
+            ${ch.topics.map((t, idx) => `
+              <button class="card-btn" type="button" data-open-topic="${escapeHtml(t.id)}">
+                <div class="card-top">
+                  <h3 class="card-title">${idx + 1}. ${escapeHtml(t.title)}</h3>
+                  <span class="card-action">পড়ুন →</span>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+        `;
+        stage.querySelectorAll("[data-open-topic]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            navigate({ mode: "reader", volId: vol.id, chId: ch.id, topicId: btn.dataset.openTopic });
+          });
+        });
+        return;
+      }
+
+      // Step 4: Full-width Reader
+      if (current.mode === "reader") {
+        const loc = findLocation(current.volId, current.chId, current.topicId);
+        if (!loc || !loc.topic) return navigate({ mode: "volumes" }, true);
+        const { vol, ch, topic } = loc;
+        const key = `${vol.id}:${ch.id}:${topic.id}`;
+        const saved = appState.bookmarks.some((b) => b.key === key);
+
+        const flat = getFlatTopics(vol);
+        const idx = flat.findIndex((x) => x.topic.id === topic.id);
+        const prev = idx > 0 ? flat[idx - 1] : null;
+        const next = idx < flat.length - 1 ? flat[idx + 1] : null;
+
+        titleEl.textContent = topic.title;
+
+        const arabicHtml = (topic.arabicQuotes || []).map((q) => `
+          <div class="arabic-box" dir="rtl" lang="ar">${escapeHtml(q.arabic)}</div>
+          <div class="source-tag">${escapeHtml(q.label || "")}</div>
+        `).join("");
+
+        const hadithsHtml = (topic.hadiths || []).map((h, i) => `
+          <div class="hadith-item">
+            <div class="source-tag">হাদীস ${i + 1} (${escapeHtml(h.source || "")})</div>
+            <p style="margin:6px 0 0;">${escapeHtml(h.text)}</p>
+          </div>
+        `).join("");
+
+        const sharePayload = [
+          `হাদিসের আলোকে মানব জীবন (${vol.title})`,
+          `${ch.title} — ${topic.title}`,
+          ...(topic.arabicQuotes || []).map((q) => q.arabic),
+          topic.lesson || "",
+          ...(topic.hadiths || []).map((h) => `${h.text} (${h.source})`)
+        ].filter(Boolean).join("\n\n");
+
+        stage.innerHTML = `
+          <article class="reader-card">
+            <div class="reader-toolbar">
+              <span class="crumb">${escapeHtml(vol.title)} › ${escapeHtml(ch.title)}</span>
+              <div class="controls-group">
+                <button id="toggleBmBtn" class="action-btn ${saved ? "primary" : ""}" type="button">
+                  ${saved ? "★ বুকমার্ক করা আছে" : "☆ বুকমার্ক"}
+                </button>
+                <button id="copyBtn" class="action-btn" type="button">কপি</button>
+                <button id="waBtn" class="action-btn" type="button">WhatsApp</button>
+              </div>
+            </div>
+            <h2 class="topic-heading">${escapeHtml(topic.title)}</h2>
+            ${arabicHtml}
+            <div class="lesson-box">
+              <div class="source-tag">মূল শিক্ষা / বিবরণ</div>
+              <p style="margin:6px 0 0;">${escapeHtml(topic.lesson || "")}</p>
+            </div>
+            ${hadithsHtml}
+          </article>
+
+          <div class="reader-nav">
+            ${prev
+              ? `<button class="action-btn" type="button" data-nav-ch="${escapeHtml(prev.ch.id)}" data-nav-t="${escapeHtml(prev.topic.id)}">← পূর্বের বিষয়</button>`
+              : `<span></span>`}
+            ${next
+              ? `<button class="action-btn primary" type="button" data-nav-ch="${escapeHtml(next.ch.id)}" data-nav-t="${escapeHtml(next.topic.id)}">পরবর্তী বিষয় →</button>`
+              : `<span></span>`}
+          </div>
+        `;
+
+        document.getElementById("toggleBmBtn").addEventListener("click", () => {
+          toggleBookmark({
+            key,
+            volId: vol.id,
+            chId: ch.id,
+            topicId: topic.id,
+            title: topic.title,
+            meta: `${vol.title} › ${ch.title}`
+          });
+        });
+
+        document.getElementById("copyBtn").addEventListener("click", () => {
+          copyText(sharePayload, "লেখা কপি হয়েছে");
+        });
+
+        document.getElementById("waBtn").addEventListener("click", () => {
+          copyText(sharePayload, "WhatsApp-এর জন্য কপি হয়েছে");
+        });
+
+        stage.querySelectorAll("[data-nav-t]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            navigate({ mode: "reader", volId: vol.id, chId: btn.dataset.navCh, topicId: btn.dataset.navT });
+          });
+        });
+        return;
+      }
+
+      // Bookmarks view
+      if (current.mode === "bookmarks") {
+        titleEl.textContent = "সংরক্ষিত বুকমার্ক";
+        stage.innerHTML = `
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">সংরক্ষিত বুকমার্ক</h2>
+              <p class="page-subtitle">যেকোনো বুকমার্কে ট্যাপ করলে সরাসরি সেই খণ্ড, অধ্যায় ও বিষয় খুলবে।</p>
+            </div>
+          </div>
+          ${appState.bookmarks.length
+            ? `<div class="cards-list">
+                ${appState.bookmarks.map((b) => `
+                  <div class="bookmark-row">
+                    <button class="card-btn bookmark-open" type="button" data-bm-open="${escapeHtml(b.key)}">
+                      <h3 class="card-title">${escapeHtml(b.title)}</h3>
+                      <div class="card-meta">${escapeHtml(b.meta || "")}</div>
+                      <div class="card-action">পড়তে ট্যাপ করুন →</div>
+                    </button>
+                    <button class="delete-btn" type="button" data-bm-del="${escapeHtml(b.key)}" aria-label="মুছুন">মুছুন</button>
+                  </div>
+                `).join("")}
+              </div>`
+            : `<div class="reader-card">কোনো বুকমার্ক সংরক্ষিত নেই।</div>`
+          }
+        `;
+
+        stage.querySelectorAll("[data-bm-open]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const bm = appState.bookmarks.find((x) => x.key === btn.dataset.bmOpen);
+            if (!bm) return;
+            const loc = findLocation(bm.volId, bm.chId, bm.topicId);
+            if (loc && loc.topic) {
+              navigate({ mode: "reader", volId: loc.vol.id, chId: loc.ch.id, topicId: loc.topic.id });
+            } else {
+              showToast("এই বুকমার্কের বিষয়টি পাওয়া যায়নি");
+            }
+          });
+        });
+
+        stage.querySelectorAll("[data-bm-del]").forEach((btn) => {
+          btn.addEventListener("click", () => deleteBookmark(btn.dataset.bmDel));
+        });
+      }
+    }
+
+    // Wire controls
+    document.getElementById("backBtn").addEventListener("click", goBack);
+    document.getElementById("bookmarksBtn").addEventListener("click", () => {
+      const top = appState.stack[appState.stack.length - 1];
+      if (top && top.mode !== "bookmarks") navigate({ mode: "bookmarks" });
+    });
+    document.getElementById("fontDownBtn").addEventListener("click", () => applyFontScale(appState.fontScale - 0.1));
+    document.getElementById("fontUpBtn").addEventListener("click", () => applyFontScale(appState.fontScale + 0.1));
+    document.querySelectorAll("[data-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+    });
+
+    // Init
+    applyTheme(appState.theme);
+    applyFontScale(appState.fontScale);
+    updateBookmarkCount();
+    history.replaceState({ stack: appState.stack }, "", "");
+    render();
+  </script>
+</body>
+</html>
